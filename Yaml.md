@@ -1,5 +1,3 @@
-# Yaml inteface #
-
 To make easier reproducibility, you can write all the Clam options in
 a `yaml` file and use the command:
 

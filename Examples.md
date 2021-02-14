@@ -1,6 +1,4 @@
-# Examples #
-
-## Example 1 ##
+# Example 1 #
 
 Consider the program `test.c`:
 
@@ -131,7 +129,7 @@ our tool and see the linear constraints:
 
 that implies the desired invariant `x.0.lcssa` = `y.0.lcssa`.
 
-## Example 2 ##
+# Example 2 #
 
 Consider the next program:
 

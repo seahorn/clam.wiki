@@ -1,4 +1,4 @@
-# Limitations #
+These are some of the main limitations of the tool:
 
 - No support for floating point operations.
 
