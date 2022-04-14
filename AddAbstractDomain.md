@@ -1,4 +1,4 @@
-1. Modify `include/clam/CrabDomain.hh`
+1. Modify https://github.com/seahorn/clam/blob/master/include/clam/CrabDomain.hh
 
    Add line:
    
@@ -8,23 +8,33 @@
    
       Add `MY_NEW_DOM` in `List`
 
-2. Create a new file `include/clam/crab/domains/my_new_domain.hh` and define a new
-   `typedef my_new_domain_t`
-
-      See other files in `clam/crab/domains` for examples.
-
-3. Modify `include/clam/crab/crab_domains.hh`:
-
-   Add `#include <clam/crab/domains/my_new_domain.hh>`
    
-4. Add an enum val for the new domain in `XClamDomain` in `lib/Clam/ClamOptions.def`
+2. Add an enum val for the new domain in `XClamDomain` in https://github.com/seahorn/clam/blob/master/lib/Clam/ClamOptions.def:
 
-        clEnumValN(clam::CrabDomain::MY_NEW_DOMAIN, "my-new-domain",
-		           "Here description"),
+        clEnumValN(clam::CrabDomain::MY_NEW_DOMAIN, "my-new-domain", "Here description")
+		           
+3. Create a new file `my_new_domain.hh` in the directory https://github.com/seahorn/clam/tree/master/lib/Clam/crab/domains and define
+   a new typedef `my_new_domain_t`.  See other `.hh` files as examples. 
 
-5. Register the domain:
+4. Create a new file `my_new_domain.cc` in the same directory with the content:
 
-   Add line: `REGISTER_DOMAIN(CrabDomain::MY_NEW_DOM, my_new_domain_t)`
-   at the end of `lib/Clam.cc`.
+        bool register_my_new_domain() {
+           auto &map = DomainRegistry::getFactoryMap();	
+           clam_abstract_domain val(std::move(my_new_domain_t()));
+           bool res = map.insert({clam::CrabDomain::MY_NEW_DOMAIN, val}).second;
+           return res;	
+        }
+   See other `.cc` files as examples.
+
+5. Add the following line in function `registerAllDomains` in https://github.com/seahorn/clam/blob/master/lib/Clam/RegisterAnalysis.cc:
+
+        void DomainRegistry::registerAllDomains() {
+           register_interval_domain();
+           register_ric_domain();
+           ...
+           register_my_new_domain();
+        }
+
+
    
 6. Add the domain in `py/clam.py`, option `--crab-dom`
