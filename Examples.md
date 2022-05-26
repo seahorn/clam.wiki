@@ -3,13 +3,11 @@
 Consider the program `test.c`:
 
 ```c
-extern void __CRAB_assume (int);
-extern void __CRAB_assert(int);
-extern int  __CRAB_nd(void);
+#include "clam/clam.h"
 
 int main() {
-  int k = __CRAB_nd();
-  int n = __CRAB_nd();
+  int k = nd_int();
+  int n = nd_int();
   __CRAB_assume (k > 0);
   __CRAB_assume (n > 0);
   
