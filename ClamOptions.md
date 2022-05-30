@@ -8,7 +8,8 @@ option `--crab-dom=VAL`. The possible values of `VAL` are:
 - `dis-int`: disjunctive intervals based on Clousot's DisInt domain
 - `term-dis-int`: `dis-int` with uninterpreted functions
 - `boxes`: disjunctive intervals based on LDDs (only if `-DUSE_LDD=ON`)
-- `zones`: zones domain using sparse DBM in split normal form
+- `zones`: Zones domain using DBMs in Split Normal Form
+- `soct`: Octagon domain using DBMs in Split Normal Form
 - `oct`: Octagon domain (Apron if `-DUSE_APRON=ON` or Elina if `-DUSE_ELINA=ON`)
 - `pk`:  Polyhedra domain (Apron if `-DUSE_APRON=ON` or Elina if `-DUSE_ELINA=ON`) 
 - `rtz`: reduced product of `term-dis-int` with `zones`
@@ -62,10 +63,7 @@ the forward analysis can refine its results.
 Note that apart from inferring invariants or preconditions, Clam
 allows checking for assertions. To do that, programs must be annotated
 with `__CRAB_assert(c)` where `c` is any expression that evaluates to
-a boolean. Note that `__CRAB_assert` must be defined as an `extern`
-function so that Clang does not complain:
-
-    extern void __CRAB_assert(int);
+a boolean. This and other similar functions are defined in this [header file](https://github.com/seahorn/clam/blob/master/include/clam/clam.h) 
 
 Then, you can type:
 
