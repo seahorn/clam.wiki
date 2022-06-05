@@ -1,5 +1,7 @@
-Clam analyzes programs with the `zones` domain as the default
-abstract domain. Users can choose the abstract domain by typing the
+Clam provides a Python script `clam.py` to analyze either C/C++ or LLVM bitcode programs. 
+
+By default, Clam analyzes programs with the `zones` numerical abstract domain. 
+Users can choose other numerical abstract domains by typing the
 option `--crab-dom=VAL`. The possible values of `VAL` are:
 
 - `int`: intervals
@@ -44,6 +46,8 @@ abstraction of the translation. The possible values of `VAL` are:
 - `sing-mem`: `num` + translate all singleton memory objects (e.g.,
    non-taken-address globals and stack variables).
 - `mem`: `num` + translates all memory objects.
+
+Clam runs a memory abstract domain (technical details [here](https://jorgenavas.github.io/papers/rbmm-VSTTE21.pdf)) that delegates all the numerical reasoning to the abstract domain selected by `--crab-dom`. This memory domain is enabled with option `--crab-track=mem`.
 
 By default, all the analyses are run in an intra-procedural
 manner. Whenever possible, we recommend to run Clam with option
