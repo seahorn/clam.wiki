@@ -168,7 +168,7 @@ The content of `test.crab.bc` should be similar to:
 ```
 
 The special thing about the above LLVM bitcode is the existence of
-`@llvm.assume` instructions (. For instance, the instruction
+`@llvm.assume` instructions (see [here](https://llvm.org/docs/LangRef.html#int-assume) for its semantics). For instance, the instruction
 `@llvm.assume(i1 %crab_2)` indicates that `%i.0` is between 0 and
 10 at the loop header. Also, `@llvm.assume(i1 %crab_23)` indicates
 that the result of the load instruction at block `loop.exit` is
