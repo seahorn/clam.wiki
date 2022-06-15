@@ -12,4 +12,4 @@
 
 - [How-To add a new abstract domain](https://github.com/seahorn/crab-llvm/wiki/AddAbstractDomain)
 - [How-To build your own analyzer using C++ Clam API](https://github.com/seahorn/crab-llvm/wiki/ClamAPIUsage)
-- [How-To debug warnings](https://github.com/seahorn/crab-llvm/wiki/DebugWarnings.md)
+- [How-To debug warnings](https://github.com/seahorn/crab-llvm/wiki/DebugWarnings)
