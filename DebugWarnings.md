@@ -1,12 +1,12 @@
 Understand the reasons why a static analyzer is imprecise is a hard
 task. There are many sources of imprecision: property is not
-expressable in the abstract domain, non-optimal abstract transformers,
+expressible in the abstract domain, non-optimal abstract transformers,
 joins, widenings, etc.
 
 In Clam, there are several things you can try to understand better the
 root cause of false positives.
 
-## Post-morten analysis of the invariants ## 
+## Post-mortem analysis of the invariants ## 
 
 Clam provides a
 script
@@ -55,7 +55,7 @@ TODO: add demo
 
 ## Online analysis of the invariants: use `__CRAB_intrinsic_print_invariants` ##
 
-Sometimes a post-morten analysis is too painful because the program
+Sometimes a post-mortem analysis is too painful because the program
 can be too large or Clam prints too many invariants which are hard to
 digest even after the slicing method explained above.
 
