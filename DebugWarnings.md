@@ -78,8 +78,8 @@ program.
 
 ## Online analysis of the invariants: use Clam logging facilities ##
 
-Another way to understand what Clam is doing to run `clam.py` with
+Another way to understand what Clam is doing is by running `clam.py` with
 option `--crab-verbose=3`. This option will print a lot of stuff,
 including the abstract states before and after each CrabIR statement,
-joins, and widenings. This option is very useful with small programs
+joins, and widenings. This information is very useful with small programs
 but it might not be that useful with larger ones.
