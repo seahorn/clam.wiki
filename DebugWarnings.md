@@ -11,7 +11,7 @@ root cause of false positives.
 Clam provides a
 script
 [debug_assertion.py](https://github.com/seahorn/clam/blob/master/scripts/debug_assertion.py) that
-slice a CrabIR program annotated with invariants and shows only the relevant invariants to a
+slices a CrabIR program annotated with invariants and creates another CrabIR program containing only the relevant invariants to a
 particular assertion. 
 
 You need first to run `clam.py` with these specific options:
