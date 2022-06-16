@@ -6,13 +6,13 @@ joins, widenings, etc.
 In Clam, there are several things you can try to understand better the
 root cause of false positives.
 
-## Post-mortem analysis of the invariants ## 
+## Offline analysis of the invariants ## 
 
 Clam provides a
 script
 [debug_assertion.py](https://github.com/seahorn/clam/blob/master/scripts/debug_assertion.py) that
-slice a CrabIR program and shows only the relevant invariants to a
-particular assertion.
+slice a CrabIR program annotated with invariants and shows only the relevant invariants to a
+particular assertion. 
 
 You need first to run `clam.py` with these specific options:
 
@@ -36,11 +36,12 @@ invariants are printed in a certain form. The option value
 this script only understands the invariants printed by that option
 value.
 
-Second, you need to open `prog.crabir` and selects which assertion you
+Second, you need to open `prog.crabir` and select which assertion you
 want to debug. In a `*.crabir` file, all assertions are printed with a
-unique identifier. Moreover, it's printed whether the assertion was
+unique identifier and they get the same identifier across different executions. 
+Moreover, it's printed whether the assertion was
 proven by clam or not. With that information, you can select which
-assertion id was not proven and use the script `debug_assertion.py` as
+assertion identifier was not proven and use the script `debug_assertion.py` as
 follows:
 
 
@@ -55,7 +56,7 @@ TODO: add demo
 
 ## Online analysis of the invariants: use `__CRAB_intrinsic_print_invariants` ##
 
-Sometimes a post-mortem analysis is too painful because the program
+Sometimes an offline analysis is too painful because the program
 can be too large or Clam prints too many invariants which are hard to
 digest even after the slicing method explained above.
 
