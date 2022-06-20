@@ -19,6 +19,7 @@ You need first to run `clam.py` with these specific options:
 ```
 clam.py -g prog.c --crab-track=mem --crab-inter --crab-check=assert \
                   --crab-print-invariants=true --crab-print-voi=true \
+                  --log=region-print-debug \
                   --ocrab=prog.crabir MORE_OPTS
 
 ```
