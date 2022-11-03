@@ -17,7 +17,9 @@
 
   - Create new files `my_new_domain.hh` and `my_new_domain.cc` 
   - Update `crab_domains.hh` 
-  - Add line `extern bool register_my_new_domain();` in `registers_domains.hh`
+  - Modify `registers_domains.hh`. Add line 
+
+       `extern bool register_my_new_domain();`
 
 
 4. Add the following line in function `registerAllDomains` in https://github.com/seahorn/clam/blob/master/lib/Clam/RegisterAnalysis.cc:
