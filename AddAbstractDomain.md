@@ -13,20 +13,14 @@
 
         clEnumValN(clam::CrabDomain::MY_NEW_DOMAIN, "my-new-domain", "Here description")
 		           
-3. Create a new file `my_new_domain.hh` in the directory https://github.com/seahorn/clam/tree/master/lib/Clam/crab/domains and define
-   a new typedef `my_new_domain_t`.  See other `.hh` files as examples. 
+3. In directory directory https://github.com/seahorn/clam/tree/master/lib/Clam/crab/domains:
 
-4. Create a new file `my_new_domain.cc` in the same directory with the content:
+  - Create new files `my_new_domain.hh` and `my_new_domain.cc` 
+  - Update `crab_domains.hh` 
+  - Add line `extern bool register_my_new_domain();` in `registers_domains.hh`
 
-        bool register_my_new_domain() {
-           auto &map = DomainRegistry::getFactoryMap();	
-           clam_abstract_domain val(std::move(my_new_domain_t()));
-           bool res = map.insert({clam::CrabDomain::MY_NEW_DOMAIN, val}).second;
-           return res;	
-        }
-   See other `.cc` files as examples.
 
-5. Add the following line in function `registerAllDomains` in https://github.com/seahorn/clam/blob/master/lib/Clam/RegisterAnalysis.cc:
+4. Add the following line in function `registerAllDomains` in https://github.com/seahorn/clam/blob/master/lib/Clam/RegisterAnalysis.cc:
 
         void DomainRegistry::registerAllDomains() {
            register_interval_domain();
@@ -36,5 +30,6 @@
         }
 
 
+5. Modify cmake https://github.com/seahorn/clam/blob/master/lib/Clam/CMakeLists.txt to include `crab/domains/my_new_domain.cc` in `ClamAnalysis` library.
    
 6. Add the domain in `py/clam.py`, option `--crab-dom`
