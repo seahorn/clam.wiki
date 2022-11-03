@@ -2,8 +2,10 @@
 
    Add line:
    
-        constexpr Type MY_NEW_DOM(13, "my-new-domain", "text description of the domain");
+        constexpr Type MY_NEW_DOM(N, "my-new-domain", "text description of the domain");
       
+   where `N` is the next available number.
+
    Modify line:
    
       Add `MY_NEW_DOM` in `List`
