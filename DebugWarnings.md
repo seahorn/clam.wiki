@@ -55,13 +55,18 @@ relevant invariants for that particular assertion will be printed.
 
 TODO: add demo
 
-## Online analysis of the invariants: use `__CRAB_intrinsic_print_invariants` ##
+## Interactive analysis ## 
 
 Sometimes an offline analysis is too painful because the program
 can be too large or Clam prints too many invariants which are hard to
-digest even after the slicing method explained above.
+digest even after the slicing method explained above. 
+Ideally, we would like to have
+an interactive debugger (similar to Mopsa) which can allow users to add breakpoints and run the analyzer step-by-step.
+Unfortunately, we have currently very little support for interactive analysis. There are two things you can do:
 
-Alternatively, you can add special calls in the source program (C or
+### Use of `__CRAB_intrinsic_print_invariants` ###
+
+One thing you can do is to add special calls in the source program (C or
 C++) to tell clam to print the invariants projected onto some small
 subset of variables each time that analyzes that special call. This
 means that if the special call is placed inside a loop, the invariants
@@ -78,7 +83,7 @@ see how to place calls to `__CRAB_intrinsic_print_invariants` in a C
 program.
 
 
-## Online analysis of the invariants: use Clam logging facilities ##
+### Use Clam logging facilities ###
 
 Another way to understand what Clam is doing is by running `clam.py` with
 option `--crab-verbose=3`. This option will print a lot of stuff,
