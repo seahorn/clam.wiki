@@ -6,7 +6,7 @@ joins, widenings, etc.
 In Clam, there are several things you can try to understand better the
 root cause of false positives.
 
-## Offline analysis of the invariants ## 
+## Offline analysis of the invariants: semantic slicing at the statement level ## 
 
 Clam provides a
 script
@@ -14,7 +14,7 @@ script
 slices a CrabIR program annotated with invariants and creates another CrabIR program containing only the relevant invariants to a
 particular assertion. 
 
-This is achieved by running an inter-procedural dataflow analysis that for each statement `s` computes the set of facts `<i,V>` such that there is at least on path from `s` to assertion `i` whose evaluation of its condition depends on the set of variables `V`. This is implemented by the [assertion crawler](https://github.com/seahorn/crab/blob/master/include/crab/analysis/dataflow/assertion_crawler.hpp) analysis implemented in Crab. This analysis allows us to remove a statement if it cannot affect the evaluation of the assertion of interest (_semantic slicing at the statement level_).
+This is achieved by running an inter-procedural dataflow analysis that for each statement `s` computes the set of facts `<i,V>` such that there is at least on path from `s` to assertion `i` whose evaluation of its condition depends on the set of variables `V`. This is implemented by the [assertion crawler](https://github.com/seahorn/crab/blob/master/include/crab/analysis/dataflow/assertion_crawler.hpp) analysis implemented in Crab. This analysis allows us to remove a statement if it cannot affect the evaluation of the assertion of interest.
 
 
 You need first to run `clam.py` with these specific options:
